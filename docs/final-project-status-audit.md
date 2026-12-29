@@ -12,10 +12,11 @@
 | I2 unsupported approval wording | Fixed and rerun | Insufficient-evidence recommendations use neutral policy-check wording; manual review in `python-manual-review.md`. |
 | Python unit/security checks | Complete locally | 12 tests passed; workspace mismatch test expects 403. These do not replace a hosted security review. |
 | TypeScript checks | Complete locally | Typecheck, lint and production build passed in the current workspace. |
-| GitHub Actions Python CI | Implemented, not yet remotely verified | Python 3.12 test/Ruff job added to `.github/workflows/ci.yml`. A successful hosted run still needs a pushed branch/PR. |
+| GitHub Actions Python CI | Complete | PR #1 run 43 passed both Python tests/Ruff and Next.js typecheck/lint/build jobs. |
+| Next.js preview deployment | Complete for the PR branch | Vercel reported the branch preview deployment successful; the existing public demo homepage also loads. |
 | Architecture and one-page case study | Complete | `architecture.md` and `flowpilot-customer-delivery-one-pager.md`. |
 | Demo video | Script ready; recording not done | `flowpilot-demo-video-script.md`; actual recording and portfolio link remain outstanding. |
-| Portfolio case-study publication | Not verified | One-page content exists locally; no external portfolio page has been published. |
+| Portfolio case-study publication | Prepared; awaiting merge | A standalone case-study page and portfolio card are in draft PR #1 for `rencarc/my-portfolio`. The public portfolio is unchanged until that PR is merged. |
 | LinkedIn Featured/profile update | Prepared only | No profile edits or media publication performed in this task. |
 | Python API cloud deployment | Not complete | Prepared for a separate Vercel project. Requires the three runtime secrets and post-deploy auth/workspace checks. |
 | Next.js app to Python API integration | Not part of current completed scope | Python API remains an independent demo. |
@@ -25,7 +26,7 @@
 - Python: 12 tests passed; Ruff passed.
 - TypeScript: `npm run typecheck`, `npm run lint`, and `npm run build` passed locally.
 - Evaluation: final Python run passed 10/10 actions, 10/10 exact citation sets, and 10/10 required-source retrieval checks; 0 execution errors.
-- Limit: local package installation from a clean interpreter could not be reproduced because this environment could not reach the package index. The checked-in CI job installs dependencies on GitHub runners, but that job has not yet been observed remotely.
+- Hosted CI independently installed the Python package and passed the full test and Ruff jobs. Local clean-interpreter installation was unavailable because this environment could not reach the package index; the existing project virtual environment passed the same checks.
 
 ## Claims safe to make
 
