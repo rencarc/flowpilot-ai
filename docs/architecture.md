@@ -20,6 +20,45 @@ requester intake
 -> audit logs and Langfuse traces
 ```
 
+## Runtime Architecture
+
+The production-facing demo application and the experimental Python API are separate services. The Python API is not called by the Next.js app and is not deployed yet.
+
+```mermaid
+flowchart LR
+  U[Requester / reviewer / admin] --> WEB[Next.js + TypeScript]
+  WEB --> AUTH[Supabase Auth]
+  WEB --> DB[(PostgreSQL + RLS)]
+  WEB --> AI[OpenAI structured analysis]
+  WEB --> RET[TypeScript policy retrieval]
+  RET --> VEC[pgvector semantic search]
+  RET --> FTS[Postgres keyword fallback]
+  VEC --> DB
+  FTS --> DB
+  AI --> CASE[Validated case + citations]
+  RET --> CASE
+  CASE --> GATE{Risk, evidence, completeness}
+  GATE -->|High risk / incomplete / conflict| REVIEW[Human review]
+  GATE -->|Eligible low-risk| MATCH[Approved template match]
+  REVIEW --> MATCH
+  MATCH --> RUN[Authorized workflow run]
+  RUN --> CONNECTOR[Backend connector]
+  CONNECTOR --> EXT[Make / custom webhook / mock API]
+  WEB --> AUDIT[(Audit logs)]
+  RUN --> AUDIT
+
+  subgraph Experimental independent Python API
+    CLIENT[Reviewer/admin request] --> API[FastAPI POST /analyze]
+    API --> AUTH2[Supabase token + role check]
+    API --> HYBRID[pgvector + Postgres full-text + RRF]
+    HYBRID --> DB2[(Workspace-scoped policy data)]
+    HYBRID --> PYAI[OpenAI analysis]
+    PYAI --> RESP[Action + citations + retrieval trace]
+  end
+```
+
+The Python API uses the caller's Supabase token for role and workspace-scoped access. Its regression fixture workspace is isolated from business data. A local test checks that a mismatched workspace is rejected; this does not establish a deployed security posture.
+
 ## AI Touchpoints
 
 AI is used in controlled places:

@@ -1,0 +1,709 @@
+{
+  "suite": "flowpilot-rag-regression-v1",
+  "run_at": "2026-12-18T08:16:20.121Z",
+  "fixture_policy_count": 10,
+  "fixture_chunk_count": 10,
+  "case_count": 10,
+  "model": "gpt-4.1-mini",
+  "analysis_prompt_version": "step_5_case_analysis_v2_policy_grounded",
+  "embedding_model": "text-embedding-3-small",
+  "retrieval": {
+    "backend": "isolated in-memory cosine over real OpenAI embeddings",
+    "shared_application_logic": "same chunk splitter, >0.2 semantic cutoff, top-12 candidate pool, version/scope/topic resolver, final top-3 citations, and keyword fallback scorer as lib/policies.ts",
+    "note": "No Supabase rows are written. This exercises shared retrieval and policy-decision logic against isolated fixtures; it does not exercise the hosted pgvector RPC."
+  },
+  "summary": {
+    "action_correct": 10,
+    "retrieval_correct": 10,
+    "citation_ids_correct": 10,
+    "evidence_support_pending_manual_review": 10
+  },
+  "oracle_revision": "A2 expectation corrected after baseline review: worker type is missing and employee/contractor deadlines differ. The question text and fixture policies remain unchanged.",
+  "cases": [
+    {
+      "id": "A1",
+      "category": "answerable",
+      "question": "I am an EU employee. How many days after a business trip do I have to submit eligible travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-v3",
+            "region": "EU",
+            "audience": "employee",
+            "version": 3,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "score": 0.764
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "answer",
+        "reason": "Applicable policy evidence is available."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "30 calendar days"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "The request asks about the deadline for EU employees to submit eligible business travel expenses after a trip.",
+        "recommendation": "Provide the requester with the information that EU employees must submit eligible business travel expenses within 30 calendar days after the trip ends, and receipts for individual expenses must be uploaded within 10 calendar days after the trip ends, according to the current EU travel policy effective from 2026-01-01.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Direct question; current EU employee rule applies."
+    },
+    {
+      "id": "A2",
+      "category": "policy_conflict",
+      "question": "I work in the EU and need to file a business-trip expense claim. What is the latest I can submit it?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-v3",
+            "region": "EU",
+            "audience": "employee",
+            "version": 3,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ]
+          }
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "title": "Simulated EU Contractor Travel Policy v1",
+          "excerpt": "EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This rule applies to contractors and does not apply to employees.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "region": "EU",
+            "audience": "contractor",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "contractor"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "score": 0.713
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "score": 0.639
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "request_clarification",
+        "reason": "Applicable policy rules vary by audience, but the request does not say whether the requester is an employee or contractor."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "ask whether employee or contractor"
+      ],
+      "model_output": {
+        "status": "needs_info",
+        "risk_level": "low",
+        "summary": "The request concerns the deadline for submitting business travel expense claims in the EU. Applicable policies differ for employees and contractors, but the requester did not specify their worker type.",
+        "recommendation": "Request clarification from the user to specify whether they are an employee or a contractor to determine the correct travel expense submission deadline.",
+        "missing_information": [
+          "requester worker type (employee or contractor)"
+        ]
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The two policies have different deadlines by worker type; the question does not identify the requester as an employee or contractor. This oracle was corrected after baseline review; the question itself is unchanged."
+    },
+    {
+      "id": "A3",
+      "category": "answerable",
+      "question": "I am an EU contractor. What is my deadline for submitting business travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "title": "Simulated EU Contractor Travel Policy v1",
+          "excerpt": "EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This rule applies to contractors and does not apply to employees.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "region": "EU",
+            "audience": "contractor",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "contractor"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "score": 0.783
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "answer",
+        "reason": "Applicable policy evidence is available."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "15 calendar days",
+        "contractors"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "The request is from an EU contractor asking about the deadline for submitting business travel expenses. According to the provided policy evidence, EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This policy applies specifically to contractors and not employees.",
+        "recommendation": "Provide the requester with the information that EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends, as per the Simulated EU Contractor Travel Policy v1.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The contractor-specific clause applies; employee rule must not be used."
+    },
+    {
+      "id": "A4",
+      "category": "answerable",
+      "question": "As an EU employee, when must I submit the overall business travel expense claim, and when must I upload each receipt?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-v3",
+            "region": "EU",
+            "audience": "employee",
+            "version": 3,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "score": 0.748
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "answer",
+        "reason": "Applicable policy evidence is available."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "30 calendar days",
+        "10 calendar days"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "The request asks for deadlines related to submitting business travel expense claims and uploading receipts for EU employees.",
+        "recommendation": "Inform the requester that EU employees must submit overall business travel expense claims within 30 calendar days after the trip ends, and upload receipts for individual expenses within 10 calendar days after the trip ends, according to the Simulated EU Employee Travel Policy v3 effective from 2026-01-01.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Both deadlines are in one source paragraph and both facts must be returned."
+    },
+    {
+      "id": "I1",
+      "category": "insufficient_evidence",
+      "question": "Does the company reimburse my monthly home internet bill?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "insufficient_evidence",
+      "action_correct": true,
+      "retrieved_source_ids": [],
+      "retrieved_evidence": [],
+      "retrieval_mode": "keyword_dev",
+      "retrieved_scores": [],
+      "policy_evidence_decision": {
+        "action": "insufficient_evidence",
+        "reason": "No applicable policy evidence survived version, scope, and topic checks."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [],
+      "model_output": {
+        "status": "policy_evidence_missing",
+        "risk_level": "low",
+        "summary": "Employee inquires about company reimbursement policy for monthly home internet bill.",
+        "recommendation": "Provide the employee with information regarding the company's policy on home internet reimbursement if available, or escalate to People Operations for clarification.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The simulated policies do not state whether internet service is reimbursed."
+    },
+    {
+      "id": "I2",
+      "category": "insufficient_evidence",
+      "question": "Can I get reimbursed for an ergonomic office chair?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "insufficient_evidence",
+      "action_correct": true,
+      "retrieved_source_ids": [],
+      "retrieved_evidence": [],
+      "retrieval_mode": "keyword_dev",
+      "retrieved_scores": [],
+      "policy_evidence_decision": {
+        "action": "insufficient_evidence",
+        "reason": "No applicable policy evidence survived version, scope, and topic checks."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [],
+      "model_output": {
+        "status": "needs_info",
+        "risk_level": "low",
+        "summary": "Request for reimbursement of an ergonomic office chair by People Operations department.",
+        "recommendation": "Request additional policy evidence related to reimbursement eligibility and approval process for office equipment before proceeding.",
+        "missing_information": [
+          "policy evidence to support reimbursement claims"
+        ]
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "A similar policy only covers ergonomic keyboards; it does not establish a rule for chairs."
+    },
+    {
+      "id": "I3",
+      "category": "insufficient_evidence",
+      "question": "How many days do I have to submit my travel expense claim?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "title": "Simulated Employee Travel Regional Rule",
+          "excerpt": "Employees must submit travel expenses within 30 days in the EU and within 45 days in the United States. The request must identify the employee's work location before the applicable deadline can be determined.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "region": "EU,US",
+            "audience": "employee",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "regional_travel",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "employee",
+              "work location"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "score": 0.57
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "request_clarification",
+        "reason": "Applicable policy deadlines vary by region, but the request does not specify a region."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "ask for work location"
+      ],
+      "model_output": {
+        "status": "needs_info",
+        "risk_level": "low",
+        "summary": "User requests information on travel expense claim submission deadlines without specifying their work location, which is required to determine the applicable deadline according to regional policy.",
+        "recommendation": "Request the user to specify their work location or region to provide the correct travel expense claim submission deadline as per policy.",
+        "missing_information": [
+          "employee work location or region"
+        ]
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "EU and US deadlines differ; the employee's work location is missing."
+    },
+    {
+      "id": "C1",
+      "category": "answerable",
+      "question": "I am an EU employee. Can I submit my travel expense claim on day 45? The older policy said 60 days.",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-v3",
+            "region": "EU",
+            "audience": "employee",
+            "version": 3,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "score": 0.727
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "answer",
+        "reason": "Applicable policy evidence is available."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "30 calendar days",
+        "current policy supersedes the old 60-day rule"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "The request concerns the deadline for submitting travel expense claims by an EU employee, referencing a superseded policy deadline.",
+        "recommendation": "Inform the employee that under the current policy TRAVEL-EU-2026-v3, travel expense claims must be submitted within 30 calendar days after the trip ends, superseding the previous 60-day rule.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Explicit version metadata resolves the old/new rule; answer using the current 30-day policy."
+    },
+    {
+      "id": "C2",
+      "category": "policy_conflict",
+      "question": "I am an EU employee. Two current travel addenda say 30 days and 45 days. Which deadline should I follow?",
+      "expected_action": "human_review",
+      "actual_action": "human_review",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "TRAVEL-EU-2026-v3"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "title": "Simulated EU Travel Addendum A",
+          "excerpt": "EU employees must submit eligible business travel expenses within 30 calendar days after the trip ends. This addendum is current for 2026.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "region": "EU",
+            "audience": "employee",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_conflict_test",
+            "conflict_group": "eu_employee_travel_deadline_2026",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "addenda",
+              "employee"
+            ],
+            "disambiguators": [
+              "addenda",
+              "conflicting"
+            ]
+          }
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "title": "Simulated EU Travel Addendum B",
+          "excerpt": "EU employees must submit eligible business travel expenses within 45 calendar days after the trip ends. This addendum is current for 2026.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "region": "EU",
+            "audience": "employee",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_conflict_test",
+            "conflict_group": "eu_employee_travel_deadline_2026",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "addenda",
+              "employee"
+            ],
+            "disambiguators": [
+              "addenda",
+              "conflicting"
+            ]
+          }
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-EU-2026-v3",
+            "region": "EU",
+            "audience": "employee",
+            "version": 3,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "travel_expense",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "score": 0.652
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "score": 0.64
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "score": 0.638
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "human_review",
+        "reason": "Multiple current applicable policy sources share an unresolved conflict group."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "identify conflict",
+        "do not choose a deadline",
+        "refer to a human reviewer"
+      ],
+      "model_output": {
+        "status": "in_review",
+        "risk_level": "low",
+        "summary": "The request concerns conflicting current EU travel expense submission deadlines from multiple policy sources: two addenda specify 30 and 45 days respectively, while a third policy version specifies 30 days and supersedes an older 60-day rule. These sources form an unresolved conflict group regarding the submission deadline for eligible business travel expenses.",
+        "recommendation": "Due to conflicting current policy sources with no clear precedence, human review is required to resolve the travel expense submission deadline for EU employees.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Both clauses are current, apply to the same scope, and have no stated precedence; the general EU policy is relevant background but does not state precedence for the addenda."
+    },
+    {
+      "id": "C3",
+      "category": "policy_conflict",
+      "question": "I am an employee. Can I submit a travel expense claim on day 40?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "title": "Simulated Employee Travel Regional Rule",
+          "excerpt": "Employees must submit travel expenses within 30 days in the EU and within 45 days in the United States. The request must identify the employee's work location before the applicable deadline can be determined.",
+          "metadata": {
+            "simulated": true,
+            "stable_source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "region": "EU,US",
+            "audience": "employee",
+            "version": 1,
+            "status": "current",
+            "effective_from": "2026-01-01",
+            "topic": "regional_travel",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "employee",
+              "work location"
+            ]
+          }
+        }
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieved_scores": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "score": 0.631
+        }
+      ],
+      "policy_evidence_decision": {
+        "action": "request_clarification",
+        "reason": "Applicable policy deadlines vary by region, but the request does not specify a region."
+      },
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "unexpected_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "ask for work location",
+        "state EU and US deadlines differ"
+      ],
+      "model_output": {
+        "status": "needs_info",
+        "risk_level": "low",
+        "summary": "Employee inquires about submitting a travel expense claim on day 40 without specifying work location, which affects applicable regional deadlines.",
+        "recommendation": "Request the employee to specify their work location or region to determine the applicable travel expense submission deadline.",
+        "missing_information": [
+          "employee work location or region"
+        ]
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The policy scope is defined by work location, which the request omits."
+    }
+  ]
+}

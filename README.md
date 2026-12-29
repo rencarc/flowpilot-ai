@@ -1,5 +1,7 @@
 # FlowPilot AI
 
+**Live demo:** [flowpilot-ai-eta.vercel.app](https://flowpilot-ai-eta.vercel.app) · **Architecture:** [docs/architecture.md](docs/architecture.md) · **Customer case study:** [one-page overview](docs/flowpilot-customer-delivery-one-pager.md)
+
 FlowPilot AI is a governed AI intake and workflow handoff platform for internal business operations.
 
 It turns unclear employee and operations requests into structured, policy-aware, auditable cases. AI can structure, classify, retrieve policy context, and recommend next steps, but it cannot approve high-risk work or execute unapproved production workflows.
@@ -166,6 +168,70 @@ auth_type = none
 ```
 
 The database stores only the `env:` reference. The real secret stays in backend environment variables.
+
+## RAG Evaluation
+
+The repository includes a repeatable 10-case policy regression suite. All policies are clearly marked simulated fixtures and stay isolated from Supabase business data. The cases cover answerable questions, insufficient evidence, missing scope, explicit policy supersession, and unresolved conflicts.
+
+Run the current suite with:
+
+```powershell
+npm run eval:rag
+```
+
+To save a fresh baseline or a named latest run:
+
+```powershell
+npm run eval:rag -- baseline
+npm run eval:rag -- latest
+```
+
+The command uses the configured OpenAI embedding and analysis models. It calls the shared policy chunking, semantic threshold, version/scope resolver, keyword fallback, and structured analysis logic. For isolation, fixture vectors are ranked in memory with cosine similarity; the command does not write policies or cases to Supabase and does not call the hosted pgvector RPC. The result records each expected/actual action, source IDs, citation-set correctness, retrieved excerpts, model output, model settings, and run time. Setup or model-call failures are recorded as `execution_error`, separate from policy behavior failures. Evidence support is reviewed separately against the fixture text.
+
+Fixtures and results:
+
+- Simulated policies: `fixtures/rag-eval/policies.json` (`simulated: true`, stable source IDs, region, audience, version, supersession, and conflict metadata)
+- Fixed questions and expected actions: `fixtures/rag-eval/cases.json`
+- Original baseline: `docs/rag-evaluation/baseline.json`
+- Corrected-oracle re-score and manual evidence review: `docs/rag-evaluation/manual-review.md`
+- After run: `docs/rag-evaluation/latest.json`
+
+### TypeScript In-Memory RAG Results (2026-12-18)
+
+Both runs used `gpt-4.1-mini` and `text-embedding-3-small` with the same ten question strings and fixture documents. The after run used the policy-grounded prompt version `step_5_case_analysis_v2_policy_grounded`.
+
+- Baseline's original expected-action annotations scored 5/10 actions and 3/10 source checks.
+- Manual review found A2's expected action was incorrectly labeled `answer`: the question does not identify the requester as an employee or contractor, while the policies have different deadlines. The question and policy text were kept unchanged; the correct action is `request_clarification`.
+- Re-scoring the preserved baseline against the corrected action and exact allowed-source annotations gives 4/10 actions and 0/10 exact citation sets.
+- After the fix, the corrected suite scored 10/10 actions and 10/10 exact citation sets. Manual comparison of model outputs to cited fixture text passed 10/10 expected outcomes.
+
+These are historical results from the TypeScript in-memory runner. They are separate from the Python FastAPI/Postgres hybrid run below and should not be read as a single cross-implementation before/after experiment.
+
+The selected baseline failure was C2. The system retrieved two current policies that specify 30 and 45 days, but did not route the case to human review. The analysis model did not receive retrieved policy evidence, and the application had no conflict-aware route. The fix passes policy excerpts and evidence decisions into structured analysis, filters explicit version and applicability metadata, and routes unresolved `conflict_group` evidence to `in_review`. C2 now cites both conflicting addenda, does not select a rule, and appears in the review queue.
+
+The evaluation uses simulated data and a small case set. Baseline similarity scores were not captured. The in-memory ranking exercises shared application retrieval logic but does not validate Supabase's hosted pgvector RPC, RLS, or production policy ingestion. Metadata-based scope and conflict decisions require those metadata fields to be populated on real policy chunks. These results are a regression demonstration, not a general accuracy or production-performance claim.
+
+## Experimental Python RAG API
+
+An independent FastAPI service lives under `services/rag-api`. It authenticates reviewer/admin Supabase sessions, calls workspace-scoped vector and full-text RPCs, fuses the results with reciprocal rank fusion, and returns policy-grounded structured analysis. It is not connected to the Next.js application and is not deployed.
+
+The concise customer-delivery case study is in `docs/flowpilot-customer-delivery-one-pager.md`.
+The architecture diagram is in `docs/architecture.md`; the timed recording script and shot list are in `docs/flowpilot-demo-video-script.md`. The evidence-based completion audit is in `docs/final-project-status-audit.md`.
+
+The full-text RPC migration is `supabase/migrations/202612200001_policy_full_text_search.sql`. It has been applied to the Supabase project. A separate workspace named `FlowPilot RAG Eval (simulated policies)` has been created and populated with the ten checked-in simulated policies and OpenAI embeddings. The seeding helper is `services/rag-api/app/seed_fixtures.py`; it reads credentials from local environment files and uses the service key only for fixture setup.
+
+### Regression evaluation (2026-12-21)
+
+Run the same fixed cases against the authenticated local API with `cd services/rag-api` and `\.venv\Scripts\python.exe -m app.evaluate`. The suite reads the case definitions from `fixtures/rag-eval/cases.json`; the simulated policies are seeded into the isolated `FlowPilot RAG Eval (simulated policies)` workspace. Reports are saved to `docs/rag-evaluation/python-latest.json`. The original run is preserved in `docs/rag-evaluation/python-baseline-initial.json`.
+
+| Run | Correct actions | Exact citation sets | Required sources retrieved | Execution errors | Overall |
+|---|---:|---:|---:|---:|---:|
+| Initial Python baseline | 8/10 | 8/10 | Not observed by the initial runner | 0 | 8/10 on its recorded action/citation checks |
+| After hybrid retrieval fix | 10/10 | 10/10 | 10/10 | 0 | 10/10 |
+
+The baseline exposed two real failures: A2 answered without the contractor rule needed to identify the missing worker type; C3 used general regional material without citing the explicit work-location rule. The first runner did not expose raw retrieval candidates, so its baseline cannot establish whether a missing citation was never retrieved or was retrieved and dropped. After adding candidate-source trace fields, the evidence showed that both required sources were absent from the returned candidate set. The fix added an OR-based PostgreSQL full-text fallback alongside strict search and pgvector, retained reciprocal-rank fusion, and raised the fused candidate limit to 10 before deterministic scope filtering. The unchanged 10 cases then passed action, exact citation-set, and required-source checks. No test expectations were changed.
+
+All policies and questions in this evaluation are simulated. The sample is small and does not establish production accuracy or performance. Manual claim-to-evidence review is recorded in `docs/rag-evaluation/python-manual-review.md`: 8 cited answers are supported and 2 insufficient-evidence responses abstain appropriately. An unsupported approval phrase found in I2 was replaced with a neutral evidence-check recommendation and verified in the final rerun. The Python service remains an independent, undeployed demo and is not connected to the Next.js app. Python unit tests and Ruff are also run locally; Docker is not required.
 
 ## Demo Script
 

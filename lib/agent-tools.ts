@@ -1,4 +1,4 @@
-import { retrievePolicyCitations, type PolicyCitation } from "@/lib/policies";
+import { retrievePolicyEvidence, type PolicyCitation } from "@/lib/policies";
 import type { CaseRecord, CaseStatus, RiskLevel, WorkflowTemplateRecord } from "@/lib/supabase/types";
 import { recommendWorkflowTemplate } from "@/lib/workflows";
 
@@ -87,7 +87,8 @@ export function createHandoffPayloadStep(input: {
 
 export async function runGovernedAgentTools(item: CaseRecord, templates: WorkflowTemplateRecord[] = []) {
   const steps: AgentToolStep[] = [];
-  const citations = await retrievePolicyCitations(item);
+  const policyEvidence = await retrievePolicyEvidence(item);
+  const citations = policyEvidence.citations;
   const missingFields = missingAccessFields(item);
   const recommended = recommendWorkflowTemplate(item, templates);
 
@@ -97,6 +98,8 @@ export async function runGovernedAgentTools(item: CaseRecord, templates: Workflo
     summary: citations.length > 0 ? `Retrieved ${citations.length} policy citation(s).` : "No matching policy citation found.",
     output: {
       citation_count: citations.length,
+      decision: policyEvidence.action,
+      decision_reason: policyEvidence.reason,
       retrieval_modes: Array.from(new Set(citations.map((citation) => citation.retrieval_mode ?? "keyword_dev"))),
       policy_titles: citations.map((citation) => citation.policy_title)
     }
@@ -123,6 +126,9 @@ export async function runGovernedAgentTools(item: CaseRecord, templates: Workflo
   return {
     steps,
     citations,
+    policyEvidenceAction: policyEvidence.action,
+    policyEvidenceReason: policyEvidence.reason,
+    clarificationField: policyEvidence.clarificationField,
     missingFields,
     recommendedWorkflow: recommended?.template ?? null,
     handoffPayload: draftHandoffPayload(item, citations, recommended?.template ?? null)

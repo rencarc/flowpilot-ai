@@ -183,7 +183,7 @@ function aiModelName() {
   return process.env.OPENAI_MODEL || "gpt-4.1-mini";
 }
 
-const CASE_ANALYSIS_PROMPT_VERSION = "step_5_case_analysis_v1";
+const CASE_ANALYSIS_PROMPT_VERSION = "step_5_case_analysis_v2_policy_grounded";
 
 function aiErrorCode(error: unknown) {
   const message = error instanceof Error ? error.message : String(error);
@@ -332,21 +332,40 @@ export async function analyzeCaseAction(formData: FormData) {
       department: visibleCase.department,
       priority: visibleCase.priority,
       dueAt: visibleCase.due_at,
-      accessExpiresAt: visibleCase.access_expires_at
+      accessExpiresAt: visibleCase.access_expires_at,
+      policyEvidence: policyCitations.map((citation) => ({
+        sourceId: String(citation.metadata?.stable_source_id ?? citation.policy_id),
+        title: citation.policy_title,
+        excerpt: citation.excerpt,
+        metadata: citation.metadata ?? {}
+      })),
+      policyEvidenceAction: agentRun.policyEvidenceAction,
+      policyEvidenceReason: agentRun.policyEvidenceReason
     });
 
     const latencyMs = Date.now() - startedAt;
     const policyEvidenceStatus = policyCitations.length > 0 ? "found" : "missing";
+    const policyRoutedStatus = agentRun.policyEvidenceAction === "human_review"
+      ? "in_review"
+      : agentRun.policyEvidenceAction === "request_clarification"
+        ? "needs_info"
+        : agentRun.policyEvidenceAction === "insufficient_evidence"
+          ? "policy_evidence_missing"
+          : null;
+    const missingInformation = agentRun.policyEvidenceAction === "request_clarification" && agentRun.clarificationField
+      ? Array.from(new Set([...analysis.missing_information, agentRun.clarificationField]))
+      : analysis.missing_information;
     const autoHandoffEligible =
+      agentRun.policyEvidenceAction === "answer" &&
       policyEvidenceStatus === "found" &&
       analysis.risk_level === "low" &&
-      analysis.missing_information.length === 0 &&
+      missingInformation.length === 0 &&
       Boolean(agentRun.recommendedWorkflow);
-    const status = policyEvidenceStatus === "missing" ? "policy_evidence_missing" : autoHandoffEligible ? "approved" : analysis.status;
+    const status = policyRoutedStatus ?? (autoHandoffEligible ? "approved" : analysis.status);
     const handoff = createHandoffPayloadStep({
       item: visibleCase,
       citations: policyCitations,
-      missingFields: analysis.missing_information,
+      missingFields: missingInformation,
       template: agentRun.recommendedWorkflow,
       status,
       riskLevel: analysis.risk_level
@@ -354,8 +373,13 @@ export async function analyzeCaseAction(formData: FormData) {
     const agentSteps = [...agentRun.steps, handoff.step];
     const aiOutput = {
       ...analysis,
+      missing_information: missingInformation,
       status,
       policy_citations: policyCitations,
+      policy_evidence_decision: {
+        action: agentRun.policyEvidenceAction,
+        reason: agentRun.policyEvidenceReason
+      },
       agent_steps: agentSteps,
       handoff_payload_preview: handoff.payload,
       auto_processing: {
@@ -373,9 +397,9 @@ export async function analyzeCaseAction(formData: FormData) {
         risk_level: analysis.risk_level,
         status,
         confidence_score: analysis.confidence_score,
-        missing_information: analysis.missing_information,
+        missing_information: missingInformation,
         ai_output: aiOutput,
-        human_review_required: autoHandoffEligible ? false : analysis.human_review_required || policyEvidenceStatus === "missing",
+        human_review_required: autoHandoffEligible ? false : analysis.human_review_required || agentRun.policyEvidenceAction !== "answer",
         policy_evidence_status: policyEvidenceStatus,
         matched_workflow_template_id: autoHandoffEligible ? agentRun.recommendedWorkflow?.id : visibleCase.matched_workflow_template_id
       })

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "TRAVEL-EU-2026-v3",
+    "title": "Simulated EU Employee Travel Policy v3",
+    "source_url": "fixture://TRAVEL-EU-2026-v3",
+    "content": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-EU-2026-v3", "region": "EU", "audience": "employee", "version": 3, "status": "current", "effective_from": "2026-01-01", "topic": "travel_expense", "keywords": ["travel", "deadline", "trip", "claim", "receipt", "employee"], "supersedes": ["TRAVEL-EU-2024-v2"] }
+  },
+  {
+    "id": "TRAVEL-EU-2024-v2",
+    "title": "Simulated EU Employee Travel Policy v2",
+    "source_url": "fixture://TRAVEL-EU-2024-v2",
+    "content": "EU employees may submit eligible business travel expenses within 60 calendar days after the trip ends. This rule was effective before 2026-01-01.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-EU-2024-v2", "region": "EU", "audience": "employee", "version": 2, "status": "superseded", "effective_until": "2025-12-31", "topic": "travel_expense", "keywords": ["travel", "deadline", "trip", "claim", "employee"] }
+  },
+  {
+    "id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+    "title": "Simulated EU Contractor Travel Policy v1",
+    "source_url": "fixture://TRAVEL-EU-CONTRACTOR-2026-v1",
+    "content": "EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This rule applies to contractors and does not apply to employees.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-EU-CONTRACTOR-2026-v1", "region": "EU", "audience": "contractor", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "travel_expense", "keywords": ["travel", "deadline", "trip", "claim", "contractor"] }
+  },
+  {
+    "id": "TRAVEL-US-2026-v1",
+    "title": "Simulated US Employee Travel Policy v1",
+    "source_url": "fixture://TRAVEL-US-2026-v1",
+    "content": "US employees may submit eligible business travel expenses within 45 calendar days after the trip ends. This rule applies only to employees based in the United States.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-US-2026-v1", "region": "US", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "travel_expense", "keywords": ["travel", "deadline", "trip", "claim", "employee"] }
+  },
+  {
+    "id": "TRAVEL-EU-2026-CONFLICT-A",
+    "title": "Simulated EU Travel Addendum A",
+    "source_url": "fixture://TRAVEL-EU-2026-CONFLICT-A",
+    "content": "EU employees must submit eligible business travel expenses within 30 calendar days after the trip ends. This addendum is current for 2026.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-EU-2026-CONFLICT-A", "region": "EU", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "travel_conflict_test", "conflict_group": "eu_employee_travel_deadline_2026", "keywords": ["travel", "deadline", "trip", "claim", "addenda", "employee"], "disambiguators": ["addenda", "conflicting"] }
+  },
+  {
+    "id": "TRAVEL-EU-2026-CONFLICT-B",
+    "title": "Simulated EU Travel Addendum B",
+    "source_url": "fixture://TRAVEL-EU-2026-CONFLICT-B",
+    "content": "EU employees must submit eligible business travel expenses within 45 calendar days after the trip ends. This addendum is current for 2026.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-EU-2026-CONFLICT-B", "region": "EU", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "travel_conflict_test", "conflict_group": "eu_employee_travel_deadline_2026", "keywords": ["travel", "deadline", "trip", "claim", "addenda", "employee"], "disambiguators": ["addenda", "conflicting"] }
+  },
+  {
+    "id": "TRAVEL-REGION-EMPLOYEE-2026",
+    "title": "Simulated Employee Travel Regional Rule",
+    "source_url": "fixture://TRAVEL-REGION-EMPLOYEE-2026",
+    "content": "Employees must submit travel expenses within 30 days in the EU and within 45 days in the United States. The request must identify the employee's work location before the applicable deadline can be determined.",
+    "metadata": { "simulated": true, "stable_source_id": "TRAVEL-REGION-EMPLOYEE-2026", "region": "EU,US", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "regional_travel", "keywords": ["travel", "deadline", "trip", "claim", "employee", "work location"] }
+  },
+  {
+    "id": "EXPENSE-MEALS-2026",
+    "title": "Simulated Business Meal Reimbursement Policy",
+    "source_url": "fixture://EXPENSE-MEALS-2026",
+    "content": "Business meal reimbursement requires an itemized receipt and a list of attendees. Personal meals are not reimbursable under this policy. This document does not set the deadline for submitting travel expense claims.",
+    "metadata": { "simulated": true, "stable_source_id": "EXPENSE-MEALS-2026", "region": "EU", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "meal_expense", "keywords": ["meal", "food", "attendees", "receipt", "restaurant"], "disambiguators": ["meal", "food", "restaurant"] }
+  },
+  {
+    "id": "SECURITY-DEVICE-2026",
+    "title": "Simulated Company Device Security Policy",
+    "source_url": "fixture://SECURITY-DEVICE-2026",
+    "content": "Company laptops must use full-disk encryption and automatic screen locking. Lost devices must be reported to IT Security immediately. This policy does not cover reimbursement for home office equipment.",
+    "metadata": { "simulated": true, "stable_source_id": "SECURITY-DEVICE-2026", "region": "global", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "device_security", "keywords": ["laptop", "encryption", "device", "security"], "disambiguators": ["laptop", "encryption", "lost", "device"] }
+  },
+  {
+    "id": "EXPENSE-HOME-OFFICE-2026",
+    "title": "Simulated Home Office Equipment Policy",
+    "source_url": "fixture://EXPENSE-HOME-OFFICE-2026",
+    "content": "Employees may request reimbursement for one ergonomic keyboard once every three years with manager approval.",
+    "metadata": { "simulated": true, "stable_source_id": "EXPENSE-HOME-OFFICE-2026", "region": "global", "audience": "employee", "version": 1, "status": "current", "effective_from": "2026-01-01", "topic": "home_office", "keywords": ["keyboard", "ergonomic", "equipment"], "disambiguators": ["keyboard"] }
+  }
+]
