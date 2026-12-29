@@ -4,7 +4,7 @@ function vectorLiteral(values: number[]) {
   return `[${values.map((value) => Number(value).toFixed(8)).join(",")}]`;
 }
 
-export async function createEmbedding(input: string) {
+export async function createEmbeddings(inputs: string[]) {
   const apiKey = process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
@@ -19,7 +19,7 @@ export async function createEmbedding(input: string) {
     },
     body: JSON.stringify({
       model: EMBEDDING_MODEL,
-      input: input.slice(0, 6000)
+      input: inputs.map((input) => input.slice(0, 6000))
     })
   });
 
@@ -28,16 +28,23 @@ export async function createEmbedding(input: string) {
     throw new Error(`OpenAI embedding failed: ${response.status} ${errorText.slice(0, 240)}`);
   }
 
-  const json = (await response.json()) as { data?: Array<{ embedding?: number[] }> };
-  const embedding = json.data?.[0]?.embedding;
+  const json = (await response.json()) as { data?: Array<{ index?: number; embedding?: number[] }> };
+  const embeddings = (json.data ?? [])
+    .sort((left, right) => (left.index ?? 0) - (right.index ?? 0))
+    .map((item) => item.embedding);
 
-  if (!embedding || embedding.length !== 1536) {
-    throw new Error("OpenAI embedding response did not include a 1536-dimension vector.");
+  if (embeddings.length !== inputs.length || embeddings.some((embedding) => !embedding || embedding.length !== 1536)) {
+    throw new Error("OpenAI embedding response did not include all expected 1536-dimension vectors.");
   }
 
-  return {
+  return embeddings.map((embedding) => ({
     model: EMBEDDING_MODEL,
-    values: embedding,
-    vector: vectorLiteral(embedding)
-  };
+    values: embedding!,
+    vector: vectorLiteral(embedding!)
+  }));
+}
+
+export async function createEmbedding(input: string) {
+  const [embedding] = await createEmbeddings([input]);
+  return embedding;
 }

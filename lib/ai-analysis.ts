@@ -100,7 +100,24 @@ function extractOutputText(response: Record<string, unknown>) {
   return null;
 }
 
-export async function analyzeCaseWithOpenAI(input: { title: string; rawRequest: string; department: string | null; priority: string | null; dueAt?: string | null; accessExpiresAt?: string | null }) {
+export interface PolicyEvidenceInput {
+  sourceId: string;
+  title: string;
+  excerpt: string;
+  metadata: Record<string, unknown>;
+}
+
+export async function analyzeCaseWithOpenAI(input: {
+  title: string;
+  rawRequest: string;
+  department: string | null;
+  priority: string | null;
+  dueAt?: string | null;
+  accessExpiresAt?: string | null;
+  policyEvidence?: PolicyEvidenceInput[];
+  policyEvidenceAction?: string;
+  policyEvidenceReason?: string;
+}) {
   const apiKey = process.env.OPENAI_API_KEY;
   const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
 
@@ -120,7 +137,7 @@ export async function analyzeCaseWithOpenAI(input: { title: string; rawRequest: 
         {
           role: "system",
           content:
-            "You classify internal operations requests for FlowPilot AI. Follow explicit governance rules. AI may structure, classify, and recommend, but must not approve or execute production workflows."
+            "You classify internal operations requests for FlowPilot AI. Use only the supplied policy evidence for policy claims. If evidence does not support an answer, set status to policy_evidence_missing and say so. If required scope such as region or user type is missing, set status to needs_info and ask for it. If current applicable sources conflict and no precedence rule is supplied, set status to in_review, state the conflict, and do not choose a rule. AI may structure, classify, and recommend, but must not approve or execute production workflows."
         },
         {
           role: "user",
@@ -132,6 +149,9 @@ export async function analyzeCaseWithOpenAI(input: { title: string; rawRequest: 
               low: ["informational request", "no sensitive data", "no permission, legal, financial, or production action"]
             },
             required_access_fields: ["employee", "system", "access level", "business reason", "manager approval evidence", "expiration date or access_expires_at"],
+            policy_evidence_action: input.policyEvidenceAction ?? "not_provided",
+            policy_evidence_reason: input.policyEvidenceReason ?? "No evidence decision supplied.",
+            policy_evidence: input.policyEvidence ?? [],
             case: input
           })
         }

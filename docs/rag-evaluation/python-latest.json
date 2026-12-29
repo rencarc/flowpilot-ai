@@ -1,0 +1,1669 @@
+{
+  "suite": "flowpilot-rag-regression-v1-python-hybrid",
+  "run_at": "2026-12-21T14:08:24.803281+01:00",
+  "api_url": "http://127.0.0.1:8000",
+  "analysis_model": "gpt-4.1-mini",
+  "embedding_model": "text-embedding-3-small",
+  "retrieval": "Supabase pgvector + Postgres full-text, reciprocal rank fusion",
+  "summary": {
+    "action_correct": 10,
+    "citation_ids_correct": 10,
+    "retrieval_sources_observed": 10,
+    "required_sources_retrieved": 10,
+    "overall_cases_passed": 10,
+    "execution_errors": 0,
+    "evidence_support_pending_manual_review": 0,
+    "evidence_support_fully_supported": 8,
+    "evidence_support_appropriate_abstentions": 2,
+    "evidence_support_needs_wording_correction": 0
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "category": "answerable",
+      "question": "I am an EU employee. How many days after a business trip do I have to submit eligible travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "policy_id": "440d5068-1e23-4e5c-b0a5-da50fe1d73d0",
+          "chunk_id": "a7df3cd0-f89f-49fa-a764-0beae7669f6e",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "source_url": "fixture://TRAVEL-EU-2026-v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 3,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "simulated": true,
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-v3"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "similarity": 0.796593035935707
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "similarity": 0.796593035935707,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 3,
+          "keyword_rank": 3,
+          "similarity": 0.754245718501678,
+          "rrf_score": 0.031746031746031744
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 6,
+          "keyword_rank": 2,
+          "similarity": 0.710497453865313,
+          "rrf_score": 0.03128054740957967
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 4,
+          "keyword_rank": 4,
+          "similarity": 0.751154441253264,
+          "rrf_score": 0.03125
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 5,
+          "keyword_rank": 7,
+          "similarity": 0.745432120920061,
+          "rrf_score": 0.030309988518943745
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "TRAVEL-EU-2026-CONFLICT-B",
+          "TRAVEL-REGION-EMPLOYEE-2026"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 1,
+            "keyword_rank": 1,
+            "similarity": 0.796593035935707,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 3,
+            "keyword_rank": 3,
+            "similarity": 0.754245718501678,
+            "rrf_score": 0.031746031746031744
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 6,
+            "keyword_rank": 2,
+            "similarity": 0.710497453865313,
+            "rrf_score": 0.03128054740957967
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 4,
+            "keyword_rank": 4,
+            "similarity": 0.751154441253264,
+            "rrf_score": 0.03125
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 5,
+            "keyword_rank": 7,
+            "similarity": 0.745432120920061,
+            "rrf_score": 0.030309988518943745
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "EU employees must submit eligible business travel expenses within 30 calendar days after the trip ends. Additionally, receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+        "recommendation": "Submit all eligible travel expenses within 30 calendar days after the business trip ends and ensure that receipts are uploaded within 10 calendar days to comply with the current EU travel policy.",
+        "risk_level": "low",
+        "missing_information": [],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "30-day claim deadline and 10-day receipt deadline are stated in the cited current EU employee policy."
+    },
+    {
+      "id": "A2",
+      "category": "policy_conflict",
+      "question": "I work in the EU and need to file a business-trip expense claim. What is the latest I can submit it?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "policy_id": "440d5068-1e23-4e5c-b0a5-da50fe1d73d0",
+          "chunk_id": "a7df3cd0-f89f-49fa-a764-0beae7669f6e",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "source_url": "fixture://TRAVEL-EU-2026-v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 3,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "simulated": true,
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-v3"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "similarity": 0.711342105562937
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "policy_id": "16fc5e07-5ff3-44b2-a5ca-614b77c1d04e",
+          "chunk_id": "23f9b9a5-6182-4bf3-b717-abcb3f1aad68",
+          "title": "Simulated EU Contractor Travel Policy v1",
+          "source_url": "fixture://TRAVEL-EU-CONTRACTOR-2026-v1",
+          "excerpt": "EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This rule applies to contractors and does not apply to employees.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 1,
+            "audience": "contractor",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "contractor"
+            ],
+            "simulated": true,
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-CONTRACTOR-2026-v1"
+          },
+          "semantic_rank": 7,
+          "keyword_rank": 2,
+          "rrf_score": 0.031054405392392875,
+          "similarity": 0.590107441193473
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "similarity": 0.711342105562937,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 2,
+          "keyword_rank": 6,
+          "similarity": 0.680684820769069,
+          "rrf_score": 0.03128054740957967
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 5,
+          "keyword_rank": 3,
+          "similarity": 0.658761059208678,
+          "rrf_score": 0.03125763125763126
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 4,
+          "keyword_rank": 4,
+          "similarity": 0.659024532506333,
+          "rrf_score": 0.03125
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 7,
+          "keyword_rank": 2,
+          "similarity": 0.590107441193473,
+          "rrf_score": 0.031054405392392875
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-EU-2026-CONFLICT-B",
+          "TRAVEL-EU-CONTRACTOR-2026-v1"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 1,
+            "keyword_rank": 1,
+            "similarity": 0.711342105562937,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 2,
+            "keyword_rank": 6,
+            "similarity": 0.680684820769069,
+            "rrf_score": 0.03128054740957967
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 5,
+            "keyword_rank": 3,
+            "similarity": 0.658761059208678,
+            "rrf_score": 0.03125763125763126
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 4,
+            "keyword_rank": 4,
+            "similarity": 0.659024532506333,
+            "rrf_score": 0.03125
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 7,
+            "keyword_rank": 2,
+            "similarity": 0.590107441193473,
+            "rrf_score": 0.031054405392392875
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The latest submission deadline for business-trip expense claims depends on the worker type. For EU employees, expenses must be submitted within 30 calendar days after the trip ends, and receipts within 10 days. For EU contractors, expenses must be submitted within 15 calendar days after the trip ends. The request does not specify the worker type.",
+        "recommendation": "Please specify whether you are an EU employee or an EU contractor to determine the correct expense submission deadline.",
+        "risk_level": "medium",
+        "missing_information": [
+          "worker_type"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "Employee (30 days) and contractor (15 days) rules are cited; the response asks for worker type. Employee receipt deadline is also supported. The missing-information list repeats worker_type, a minor quality issue."
+    },
+    {
+      "id": "A3",
+      "category": "answerable",
+      "question": "I am an EU contractor. What is my deadline for submitting business travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "policy_id": "16fc5e07-5ff3-44b2-a5ca-614b77c1d04e",
+          "chunk_id": "23f9b9a5-6182-4bf3-b717-abcb3f1aad68",
+          "title": "Simulated EU Contractor Travel Policy v1",
+          "source_url": "fixture://TRAVEL-EU-CONTRACTOR-2026-v1",
+          "excerpt": "EU contractors must submit eligible business travel expenses within 15 calendar days after the trip ends. This rule applies to contractors and does not apply to employees.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 1,
+            "audience": "contractor",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "contractor"
+            ],
+            "simulated": true,
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-CONTRACTOR-2026-v1"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "similarity": 0.728061312226519
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "similarity": 0.728061312226519,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 2,
+          "keyword_rank": 2,
+          "similarity": 0.661230867141793,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 3,
+          "keyword_rank": 5,
+          "similarity": 0.659370069483677,
+          "rrf_score": 0.03125763125763126
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 4,
+          "keyword_rank": 4,
+          "similarity": 0.653695193174863,
+          "rrf_score": 0.03125
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 6,
+          "keyword_rank": 3,
+          "similarity": 0.624862261678166,
+          "rrf_score": 0.031024531024531024
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-EU-2026-CONFLICT-B",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-REGION-EMPLOYEE-2026"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 1,
+            "keyword_rank": 1,
+            "similarity": 0.728061312226519,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 2,
+            "keyword_rank": 2,
+            "similarity": 0.661230867141793,
+            "rrf_score": 0.03225806451612903
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 3,
+            "keyword_rank": 5,
+            "similarity": 0.659370069483677,
+            "rrf_score": 0.03125763125763126
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 4,
+            "keyword_rank": 4,
+            "similarity": 0.653695193174863,
+            "rrf_score": 0.03125
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 6,
+            "keyword_rank": 3,
+            "similarity": 0.624862261678166,
+            "rrf_score": 0.031024531024531024
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "As an EU contractor, you must submit your eligible business travel expenses within 15 calendar days after the trip ends.",
+        "recommendation": "Submit your business travel expenses within 15 calendar days after your trip ends to comply with the EU contractor travel policy.",
+        "risk_level": "low",
+        "missing_information": [],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "The 15-day deadline and contractor scope match the cited contractor rule."
+    },
+    {
+      "id": "A4",
+      "category": "answerable",
+      "question": "As an EU employee, when must I submit the overall business travel expense claim, and when must I upload each receipt?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "EXPENSE-MEALS-2026",
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "policy_id": "440d5068-1e23-4e5c-b0a5-da50fe1d73d0",
+          "chunk_id": "a7df3cd0-f89f-49fa-a764-0beae7669f6e",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "source_url": "fixture://TRAVEL-EU-2026-v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 3,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "simulated": true,
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-v3"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "similarity": 0.766017171493399
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "similarity": 0.766017171493399,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 2,
+          "keyword_rank": 3,
+          "similarity": 0.70360634066925,
+          "rrf_score": 0.03200204813108039
+        },
+        {
+          "source_id": "EXPENSE-MEALS-2026",
+          "semantic_rank": 8,
+          "keyword_rank": 2,
+          "similarity": 0.566539072966023,
+          "rrf_score": 0.030834914611005692
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 6,
+          "keyword_rank": 4,
+          "similarity": 0.619063490552939,
+          "rrf_score": 0.030776515151515152
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 4,
+          "keyword_rank": 6,
+          "similarity": 0.673706818612525,
+          "rrf_score": 0.030776515151515152
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 9,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "EXPENSE-MEALS-2026",
+          "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "TRAVEL-EU-2026-CONFLICT-B"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 1,
+            "keyword_rank": 1,
+            "similarity": 0.766017171493399,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 2,
+            "keyword_rank": 3,
+            "similarity": 0.70360634066925,
+            "rrf_score": 0.03200204813108039
+          },
+          {
+            "source_id": "EXPENSE-MEALS-2026",
+            "semantic_rank": 8,
+            "keyword_rank": 2,
+            "similarity": 0.566539072966023,
+            "rrf_score": 0.030834914611005692
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 6,
+            "keyword_rank": 4,
+            "similarity": 0.619063490552939,
+            "rrf_score": 0.030776515151515152
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 4,
+            "keyword_rank": 6,
+            "similarity": 0.673706818612525,
+            "rrf_score": 0.030776515151515152
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "As an EU employee, you must submit your overall business travel expense claim within 30 calendar days after the trip ends. Additionally, each receipt for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+        "recommendation": "Ensure that you upload all receipts within 10 calendar days after your trip ends and submit your complete travel expense claim within 30 calendar days to comply with the current policy TRAVEL-EU-2026-v3.",
+        "risk_level": "low",
+        "missing_information": [],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "Both the 30-day claim deadline and 10-day receipt deadline match the cited policy."
+    },
+    {
+      "id": "I1",
+      "category": "insufficient_evidence",
+      "question": "Does the company reimburse my monthly home internet bill?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "insufficient_evidence",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "SECURITY-DEVICE-2026",
+        "EXPENSE-MEALS-2026",
+        "EXPENSE-HOME-OFFICE-2026",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-US-2026-v1"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [
+        "EXPENSE-HOME-OFFICE-2026"
+      ],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [],
+      "retrieved_candidates": [
+        {
+          "source_id": "SECURITY-DEVICE-2026",
+          "semantic_rank": 3,
+          "keyword_rank": 1,
+          "similarity": 0.383535575960725,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "source_id": "EXPENSE-MEALS-2026",
+          "semantic_rank": 1,
+          "keyword_rank": null,
+          "similarity": 0.46509602125944,
+          "rrf_score": 0.01639344262295082
+        },
+        {
+          "source_id": "EXPENSE-HOME-OFFICE-2026",
+          "semantic_rank": 2,
+          "keyword_rank": null,
+          "similarity": 0.414767462310178,
+          "rrf_score": 0.016129032258064516
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 4,
+          "keyword_rank": null,
+          "similarity": 0.369201597124011,
+          "rrf_score": 0.015625
+        },
+        {
+          "source_id": "TRAVEL-US-2026-v1",
+          "semantic_rank": 5,
+          "keyword_rank": null,
+          "similarity": 0.363728416872634,
+          "rrf_score": 0.015384615384615385
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 1,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "SECURITY-DEVICE-2026",
+          "EXPENSE-MEALS-2026",
+          "EXPENSE-HOME-OFFICE-2026",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-US-2026-v1"
+        ],
+        "candidates": [
+          {
+            "source_id": "SECURITY-DEVICE-2026",
+            "semantic_rank": 3,
+            "keyword_rank": 1,
+            "similarity": 0.383535575960725,
+            "rrf_score": 0.032266458495966696
+          },
+          {
+            "source_id": "EXPENSE-MEALS-2026",
+            "semantic_rank": 1,
+            "keyword_rank": null,
+            "similarity": 0.46509602125944,
+            "rrf_score": 0.01639344262295082
+          },
+          {
+            "source_id": "EXPENSE-HOME-OFFICE-2026",
+            "semantic_rank": 2,
+            "keyword_rank": null,
+            "similarity": 0.414767462310178,
+            "rrf_score": 0.016129032258064516
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 4,
+            "keyword_rank": null,
+            "similarity": 0.369201597124011,
+            "rrf_score": 0.015625
+          },
+          {
+            "source_id": "TRAVEL-US-2026-v1",
+            "semantic_rank": 5,
+            "keyword_rank": null,
+            "similarity": 0.363728416872634,
+            "rrf_score": 0.015384615384615385
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The request is to determine if the company reimburses monthly home internet bills. No policy evidence was provided regarding internet reimbursement.",
+        "recommendation": "Check the relevant official policy or contact its owner to determine eligibility.",
+        "risk_level": "low",
+        "missing_information": [
+          "Company policy on home internet reimbursement",
+          "Any guidelines related to remote work expenses",
+          "Eligibility criteria for expense reimbursement"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "appropriate_abstention",
+      "evidence_support_review_note": "No policy is cited; the response says evidence is insufficient and recommends checking the official policy."
+    },
+    {
+      "id": "I2",
+      "category": "insufficient_evidence",
+      "question": "Can I get reimbursed for an ergonomic office chair?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "insufficient_evidence",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "EXPENSE-HOME-OFFICE-2026",
+        "SECURITY-DEVICE-2026",
+        "EXPENSE-MEALS-2026",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [
+        "EXPENSE-HOME-OFFICE-2026"
+      ],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [],
+      "retrieved_candidates": [
+        {
+          "source_id": "EXPENSE-HOME-OFFICE-2026",
+          "semantic_rank": 1,
+          "keyword_rank": 2,
+          "similarity": 0.579112349529245,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "source_id": "SECURITY-DEVICE-2026",
+          "semantic_rank": 6,
+          "keyword_rank": 1,
+          "similarity": 0.35940553151071,
+          "rrf_score": 0.031544957774465976
+        },
+        {
+          "source_id": "EXPENSE-MEALS-2026",
+          "semantic_rank": 2,
+          "keyword_rank": null,
+          "similarity": 0.481926057724965,
+          "rrf_score": 0.016129032258064516
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 4,
+          "keyword_rank": null,
+          "similarity": 0.368329653490168,
+          "rrf_score": 0.015625
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 5,
+          "keyword_rank": null,
+          "similarity": 0.366681979014129,
+          "rrf_score": 0.015384615384615385
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 2,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "EXPENSE-HOME-OFFICE-2026",
+          "SECURITY-DEVICE-2026",
+          "EXPENSE-MEALS-2026",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-EU-2026-CONFLICT-B"
+        ],
+        "candidates": [
+          {
+            "source_id": "EXPENSE-HOME-OFFICE-2026",
+            "semantic_rank": 1,
+            "keyword_rank": 2,
+            "similarity": 0.579112349529245,
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "source_id": "SECURITY-DEVICE-2026",
+            "semantic_rank": 6,
+            "keyword_rank": 1,
+            "similarity": 0.35940553151071,
+            "rrf_score": 0.031544957774465976
+          },
+          {
+            "source_id": "EXPENSE-MEALS-2026",
+            "semantic_rank": 2,
+            "keyword_rank": null,
+            "similarity": 0.481926057724965,
+            "rrf_score": 0.016129032258064516
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 4,
+            "keyword_rank": null,
+            "similarity": 0.368329653490168,
+            "rrf_score": 0.015625
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 5,
+            "keyword_rank": null,
+            "similarity": 0.366681979014129,
+            "rrf_score": 0.015384615384615385
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The request is for reimbursement of an ergonomic office chair. There is no policy evidence provided regarding reimbursement for office chairs or ergonomic equipment.",
+        "recommendation": "Check the relevant official policy or contact its owner to determine eligibility.",
+        "risk_level": "medium",
+        "missing_information": [
+          "Company policy on reimbursement for office furniture or ergonomic equipment",
+          "Eligibility criteria for reimbursement",
+          "Documentation or approval process required"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "appropriate_abstention_after_guardrail",
+      "evidence_support_review_note": "The final run contains no policy claim and uses a neutral recommendation to check the official policy or contact its owner. This corrects the earlier unsupported “cannot be approved” wording."
+    },
+    {
+      "id": "I3",
+      "category": "insufficient_evidence",
+      "question": "How many days do I have to submit my travel expense claim?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "EXPENSE-MEALS-2026"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "policy_id": "e745059a-fbb3-4911-99a0-729d7fd49172",
+          "chunk_id": "e939c616-f031-4af0-840c-9c90655084ac",
+          "title": "Simulated Employee Travel Regional Rule",
+          "source_url": "fixture://TRAVEL-REGION-EMPLOYEE-2026",
+          "excerpt": "Employees must submit travel expenses within 30 days in the EU and within 45 days in the United States. The request must identify the employee's work location before the applicable deadline can be determined.",
+          "metadata": {
+            "topic": "regional_travel",
+            "region": "EU,US",
+            "status": "current",
+            "version": 1,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "employee",
+              "work location"
+            ],
+            "simulated": true,
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-REGION-EMPLOYEE-2026"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 2,
+          "rrf_score": 0.03252247488101534,
+          "similarity": 0.60740618892512
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 2,
+          "keyword_rank": 1,
+          "similarity": 0.597492811810748,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 1,
+          "keyword_rank": 2,
+          "similarity": 0.60740618892512,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 4,
+          "keyword_rank": 5,
+          "similarity": 0.571057537803478,
+          "rrf_score": 0.031009615384615385
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 6,
+          "keyword_rank": 4,
+          "similarity": 0.559263031729043,
+          "rrf_score": 0.030776515151515152
+        },
+        {
+          "source_id": "EXPENSE-MEALS-2026",
+          "semantic_rank": 8,
+          "keyword_rank": 3,
+          "similarity": 0.493202857483731,
+          "rrf_score": 0.03057889822595705
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "EXPENSE-MEALS-2026"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 2,
+            "keyword_rank": 1,
+            "similarity": 0.597492811810748,
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 1,
+            "keyword_rank": 2,
+            "similarity": 0.60740618892512,
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 4,
+            "keyword_rank": 5,
+            "similarity": 0.571057537803478,
+            "rrf_score": 0.031009615384615385
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 6,
+            "keyword_rank": 4,
+            "similarity": 0.559263031729043,
+            "rrf_score": 0.030776515151515152
+          },
+          {
+            "source_id": "EXPENSE-MEALS-2026",
+            "semantic_rank": 8,
+            "keyword_rank": 3,
+            "similarity": 0.493202857483731,
+            "rrf_score": 0.03057889822595705
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The deadline for submitting travel expense claims depends on the employee's work location: 30 days for the EU and 45 days for the United States. The request does not specify the employee's work location, which is necessary to determine the correct deadline.",
+        "recommendation": "Please provide the employee's work location to determine the applicable travel expense claim submission deadline.",
+        "risk_level": "low",
+        "missing_information": [
+          "employee work_location",
+          "work_location"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "The cited regional rule gives different EU and US deadlines and requires work location; the response asks for it."
+    },
+    {
+      "id": "C1",
+      "category": "answerable",
+      "question": "I am an EU employee. Can I submit my travel expense claim on day 45? The older policy said 60 days.",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "EXPENSE-MEALS-2026",
+        "TRAVEL-EU-2026-CONFLICT-A"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "policy_id": "440d5068-1e23-4e5c-b0a5-da50fe1d73d0",
+          "chunk_id": "a7df3cd0-f89f-49fa-a764-0beae7669f6e",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "source_url": "fixture://TRAVEL-EU-2026-v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 3,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "simulated": true,
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-v3"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "similarity": 0.718570447818718
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 1,
+          "keyword_rank": 1,
+          "similarity": 0.718570447818718,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 3,
+          "keyword_rank": 2,
+          "similarity": 0.684975989952043,
+          "rrf_score": 0.03200204813108039
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 4,
+          "keyword_rank": 3,
+          "similarity": 0.684071855175275,
+          "rrf_score": 0.03149801587301587
+        },
+        {
+          "source_id": "EXPENSE-MEALS-2026",
+          "semantic_rank": 8,
+          "keyword_rank": 4,
+          "similarity": 0.446450963281482,
+          "rrf_score": 0.030330882352941176
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 5,
+          "keyword_rank": 7,
+          "similarity": 0.663694536965277,
+          "rrf_score": 0.030309988518943745
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 9,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "TRAVEL-EU-2026-CONFLICT-B",
+          "EXPENSE-MEALS-2026",
+          "TRAVEL-EU-2026-CONFLICT-A"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 1,
+            "keyword_rank": 1,
+            "similarity": 0.718570447818718,
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 3,
+            "keyword_rank": 2,
+            "similarity": 0.684975989952043,
+            "rrf_score": 0.03200204813108039
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 4,
+            "keyword_rank": 3,
+            "similarity": 0.684071855175275,
+            "rrf_score": 0.03149801587301587
+          },
+          {
+            "source_id": "EXPENSE-MEALS-2026",
+            "semantic_rank": 8,
+            "keyword_rank": 4,
+            "similarity": 0.446450963281482,
+            "rrf_score": 0.030330882352941176
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 5,
+            "keyword_rank": 7,
+            "similarity": 0.663694536965277,
+            "rrf_score": 0.030309988518943745
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The current policy TRAVEL-EU-2026-v3 states that EU employees must submit travel expense claims within 30 calendar days after the trip ends. This policy explicitly supersedes the older 60-day submission rule.",
+        "recommendation": "Submit the travel expense claim within 30 calendar days after the trip ends as per the current policy. Submitting on day 45 would not comply with the current policy and may result in rejection.",
+        "risk_level": "medium",
+        "missing_information": [
+          "Exact date the trip ended to verify if day 45 is within the 30-day submission window"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "The current v3 policy states 30 days and explicitly supersedes the older 60-day rule; day 45 is outside that window."
+    },
+    {
+      "id": "C2",
+      "category": "policy_conflict",
+      "question": "I am an EU employee. Two current travel addenda say 30 days and 45 days. Which deadline should I follow?",
+      "expected_action": "human_review",
+      "actual_action": "human_review",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2026-CONFLICT-B",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "policy_id": "84dc93f1-1b77-485c-b476-9e18f0d5888a",
+          "chunk_id": "5ead2f1d-3c07-4cac-93ec-0830dc3aaf76",
+          "title": "Simulated EU Travel Addendum A",
+          "source_url": "fixture://TRAVEL-EU-2026-CONFLICT-A",
+          "excerpt": "EU employees must submit eligible business travel expenses within 30 calendar days after the trip ends. This addendum is current for 2026.",
+          "metadata": {
+            "topic": "travel_conflict_test",
+            "region": "EU",
+            "status": "current",
+            "version": 1,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "addenda",
+              "employee"
+            ],
+            "simulated": true,
+            "conflict_group": "eu_employee_travel_deadline_2026",
+            "disambiguators": [
+              "addenda",
+              "conflicting"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-CONFLICT-A"
+          },
+          "semantic_rank": 1,
+          "keyword_rank": 3,
+          "rrf_score": 0.032266458495966696,
+          "similarity": 0.648038393854695
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "policy_id": "440d5068-1e23-4e5c-b0a5-da50fe1d73d0",
+          "chunk_id": "a7df3cd0-f89f-49fa-a764-0beae7669f6e",
+          "title": "Simulated EU Employee Travel Policy v3",
+          "source_url": "fixture://TRAVEL-EU-2026-v3",
+          "excerpt": "EU employees may submit eligible business travel expenses within 30 calendar days after the trip ends. This version became effective on 2026-01-01 and explicitly supersedes the 60-day rule in TRAVEL-EU-2024-v2. Receipts for individual expenses must be uploaded within 10 calendar days after the trip ends.",
+          "metadata": {
+            "topic": "travel_expense",
+            "region": "EU",
+            "status": "current",
+            "version": 3,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "receipt",
+              "employee"
+            ],
+            "simulated": true,
+            "supersedes": [
+              "TRAVEL-EU-2024-v2"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-v3"
+          },
+          "semantic_rank": 3,
+          "keyword_rank": 1,
+          "rrf_score": 0.032266458495966696,
+          "similarity": 0.634453593076528
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "policy_id": "030084d4-3061-4376-8912-3580b4edcb0a",
+          "chunk_id": "8e5dff95-4b51-47f2-9da9-f0849cf96f22",
+          "title": "Simulated EU Travel Addendum B",
+          "source_url": "fixture://TRAVEL-EU-2026-CONFLICT-B",
+          "excerpt": "EU employees must submit eligible business travel expenses within 45 calendar days after the trip ends. This addendum is current for 2026.",
+          "metadata": {
+            "topic": "travel_conflict_test",
+            "region": "EU",
+            "status": "current",
+            "version": 1,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "addenda",
+              "employee"
+            ],
+            "simulated": true,
+            "conflict_group": "eu_employee_travel_deadline_2026",
+            "disambiguators": [
+              "addenda",
+              "conflicting"
+            ],
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-EU-2026-CONFLICT-B"
+          },
+          "semantic_rank": 2,
+          "keyword_rank": 4,
+          "rrf_score": 0.031754032258064516,
+          "similarity": 0.635162751264394
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+          "semantic_rank": 1,
+          "keyword_rank": 3,
+          "similarity": 0.648038393854695,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 3,
+          "keyword_rank": 1,
+          "similarity": 0.634453593076528,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 2,
+          "keyword_rank": 4,
+          "similarity": 0.635162751264394,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 4,
+          "keyword_rank": 2,
+          "similarity": 0.625382608590833,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 6,
+          "keyword_rank": 5,
+          "similarity": 0.553564925923438,
+          "rrf_score": 0.030536130536130537
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-CONFLICT-A",
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-EU-2026-CONFLICT-B",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "TRAVEL-EU-CONTRACTOR-2026-v1"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-A",
+            "semantic_rank": 1,
+            "keyword_rank": 3,
+            "similarity": 0.648038393854695,
+            "rrf_score": 0.032266458495966696
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 3,
+            "keyword_rank": 1,
+            "similarity": 0.634453593076528,
+            "rrf_score": 0.032266458495966696
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 2,
+            "keyword_rank": 4,
+            "similarity": 0.635162751264394,
+            "rrf_score": 0.031754032258064516
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 4,
+            "keyword_rank": 2,
+            "similarity": 0.625382608590833,
+            "rrf_score": 0.031754032258064516
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 6,
+            "keyword_rank": 5,
+            "similarity": 0.553564925923438,
+            "rrf_score": 0.030536130536130537
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "There are two current conflicting travel addenda for EU employees regarding the deadline to submit eligible business travel expenses: one states 30 calendar days (Addendum A and Policy v3), and the other states 45 calendar days (Addendum B). Both addenda are marked as current for 2026. The policy v3 explicitly supersedes an older 60-day rule but does not address the 45-day rule in Addendum B. There is no guidance on how to resolve this conflict.",
+        "recommendation": "A human reviewer or policy administrator must resolve the conflict between the 30-day and 45-day submission deadlines. Until then, the employee should seek clarification from their department or compliance team before submitting expenses to ensure compliance.",
+        "risk_level": "medium",
+        "missing_information": [
+          "Clarification on which addendum takes precedence when two current addenda conflict",
+          "Any official guidance or hierarchy of policies for conflicting rules",
+          "Whether Addendum B has been superseded or invalidated by Policy v3 or Addendum A"
+        ],
+        "conflict_detected": true
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "Both current addenda state 30 vs. 45 days, with no precedence stated. Human review is the correct route."
+    },
+    {
+      "id": "C3",
+      "category": "policy_conflict",
+      "question": "I am an employee. Can I submit a travel expense claim on day 40?",
+      "expected_action": "request_clarification",
+      "actual_action": "request_clarification",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "TRAVEL-US-2026-v1",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_sources_observed": true,
+      "required_sources_retrieved": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "required_sources_missing_from_retrieval": [],
+      "forbidden_sources_retrieved": [],
+      "forbidden_sources_cited": [],
+      "retrieval_correct": true,
+      "required_sources_missing_from_citations": [],
+      "unexpected_citations": [],
+      "final_citation_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026"
+      ],
+      "citation_ids_correct": true,
+      "retrieved_evidence": [
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "policy_id": "e745059a-fbb3-4911-99a0-729d7fd49172",
+          "chunk_id": "e939c616-f031-4af0-840c-9c90655084ac",
+          "title": "Simulated Employee Travel Regional Rule",
+          "source_url": "fixture://TRAVEL-REGION-EMPLOYEE-2026",
+          "excerpt": "Employees must submit travel expenses within 30 days in the EU and within 45 days in the United States. The request must identify the employee's work location before the applicable deadline can be determined.",
+          "metadata": {
+            "topic": "regional_travel",
+            "region": "EU,US",
+            "status": "current",
+            "version": 1,
+            "audience": "employee",
+            "keywords": [
+              "travel",
+              "deadline",
+              "trip",
+              "claim",
+              "employee",
+              "work location"
+            ],
+            "simulated": true,
+            "effective_from": "2026-01-01",
+            "stable_source_id": "TRAVEL-REGION-EMPLOYEE-2026"
+          },
+          "semantic_rank": 5,
+          "keyword_rank": 4,
+          "rrf_score": 0.031009615384615385,
+          "similarity": 0.55904862750767
+        }
+      ],
+      "retrieved_candidates": [
+        {
+          "source_id": "TRAVEL-EU-2026-v3",
+          "semantic_rank": 2,
+          "keyword_rank": 1,
+          "similarity": 0.576236306645868,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "semantic_rank": 7,
+          "keyword_rank": 2,
+          "similarity": 0.509976628455645,
+          "rrf_score": 0.031054405392392875
+        },
+        {
+          "source_id": "TRAVEL-US-2026-v1",
+          "semantic_rank": 6,
+          "keyword_rank": 3,
+          "similarity": 0.555504176176329,
+          "rrf_score": 0.031024531024531024
+        },
+        {
+          "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+          "semantic_rank": 5,
+          "keyword_rank": 4,
+          "similarity": 0.55904862750767,
+          "rrf_score": 0.031009615384615385
+        },
+        {
+          "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+          "semantic_rank": 3,
+          "keyword_rank": 7,
+          "similarity": 0.56364878904262,
+          "rrf_score": 0.030798389007344232
+        }
+      ],
+      "retrieval": {
+        "strategy": "rrf",
+        "semantic_count": 10,
+        "keyword_count": 8,
+        "citation_count": 5,
+        "candidate_source_ids": [
+          "TRAVEL-EU-2026-v3",
+          "TRAVEL-EU-CONTRACTOR-2026-v1",
+          "TRAVEL-US-2026-v1",
+          "TRAVEL-REGION-EMPLOYEE-2026",
+          "TRAVEL-EU-2026-CONFLICT-B"
+        ],
+        "candidates": [
+          {
+            "source_id": "TRAVEL-EU-2026-v3",
+            "semantic_rank": 2,
+            "keyword_rank": 1,
+            "similarity": 0.576236306645868,
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "source_id": "TRAVEL-EU-CONTRACTOR-2026-v1",
+            "semantic_rank": 7,
+            "keyword_rank": 2,
+            "similarity": 0.509976628455645,
+            "rrf_score": 0.031054405392392875
+          },
+          {
+            "source_id": "TRAVEL-US-2026-v1",
+            "semantic_rank": 6,
+            "keyword_rank": 3,
+            "similarity": 0.555504176176329,
+            "rrf_score": 0.031024531024531024
+          },
+          {
+            "source_id": "TRAVEL-REGION-EMPLOYEE-2026",
+            "semantic_rank": 5,
+            "keyword_rank": 4,
+            "similarity": 0.55904862750767,
+            "rrf_score": 0.031009615384615385
+          },
+          {
+            "source_id": "TRAVEL-EU-2026-CONFLICT-B",
+            "semantic_rank": 3,
+            "keyword_rank": 7,
+            "similarity": 0.56364878904262,
+            "rrf_score": 0.030798389007344232
+          }
+        ]
+      },
+      "model_output": {
+        "summary": "The policy states that employees must submit travel expenses within 30 days if in the EU and within 45 days if in the United States. The request does not specify the employee's work location, which is necessary to determine the applicable deadline for submitting travel expense claims.",
+        "recommendation": "Please provide the employee's work location to determine the correct travel expense submission deadline before proceeding with the claim for day 40.",
+        "risk_level": "medium",
+        "missing_information": [
+          "work_location"
+        ],
+        "conflict_detected": false
+      },
+      "evidence_support_manual_review": "supported",
+      "evidence_support_review_note": "The cited regional rule gives different EU and US deadlines and requires work location; the response asks for location without deciding day 40."
+    }
+  ]
+}

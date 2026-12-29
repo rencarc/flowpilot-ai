@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getCurrentUserContext } from "@/lib/cases";
 import { createEmbedding } from "@/lib/embeddings";
 import { governanceStandards } from "@/lib/governance-standards";
+import { mapSemanticPolicyChunks, rankKeywordPolicyChunks, resolvePolicyEvidence, splitPolicyContent, type PolicyEvidenceAction, type PolicySearchResult } from "@/lib/policy-retrieval-core";
 import type { CaseRecord } from "@/lib/supabase/types";
 
 export interface PolicyRecord {
@@ -37,6 +38,7 @@ export interface PolicyCitation {
   score: number;
   source_kind: "governance_standard" | "workspace_policy";
   retrieval_mode?: "semantic_pgvector" | "keyword_dev";
+  metadata?: Record<string, unknown>;
 }
 
 interface SemanticPolicyChunk {
@@ -73,56 +75,7 @@ export function isWorkspaceAuthoredPolicy(policy: Pick<PolicyRecord, "source_typ
   return policy.source_type === "manual" || policy.source_type === "url";
 }
 
-const STOP_WORDS = new Set([
-  "the",
-  "and",
-  "for",
-  "with",
-  "from",
-  "that",
-  "this",
-  "before",
-  "after",
-  "needs",
-  "need",
-  "request",
-  "access",
-  "temporary",
-  "please",
-  "because",
-  "into",
-  "onto",
-  "to",
-  "of",
-  "in",
-  "on",
-  "a",
-  "an",
-  "is",
-  "are"
-]);
-
-export function splitPolicyContent(content: string) {
-  const normalized = content.replace(/\r\n/g, "\n").trim();
-  const paragraphs = normalized.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
-
-  if (paragraphs.length > 1) {
-    return paragraphs;
-  }
-
-  return normalized.match(/[\s\S]{1,900}(?:\s+|$)/g)?.map((part) => part.trim()).filter(Boolean) ?? [];
-}
-
-function keywordsFor(value: string) {
-  return Array.from(
-    new Set(
-      value
-        .toLowerCase()
-        .match(/[a-z0-9]{3,}/g)
-        ?.filter((word) => !STOP_WORDS.has(word)) ?? []
-    )
-  );
-}
+export { splitPolicyContent } from "@/lib/policy-retrieval-core";
 
 function policyTitle(policy: PolicyChunkRecord["policies"]) {
   if (Array.isArray(policy)) {
@@ -203,20 +156,24 @@ export const getVisiblePolicyChunks = cache(async () => {
   return data;
 });
 
-async function retrieveSemanticPolicyCitations(item: CaseRecord, limit: number): Promise<PolicyCitation[]> {
+function retrievalQuery(item: CaseRecord) {
+  return `${item.title}\n${item.raw_request}\n${item.department ?? ""}\n${item.category ?? ""}`;
+}
+
+async function retrieveSemanticPolicyChunks(item: CaseRecord, limit: number): Promise<PolicySearchResult[]> {
   const { supabase, user, profile } = await getCurrentUserContext();
 
   if (!user || !profile || profile.role === "requester") {
     return [];
   }
 
-  const queryText = `${item.title}\n${item.raw_request}\n${item.department ?? ""}\n${item.category ?? ""}`;
+  const queryText = retrievalQuery(item);
   const embedding = await createEmbedding(queryText);
   const { data, error } = await supabase
     .rpc("match_policy_chunks", {
       query_embedding: embedding.vector,
       target_workspace_id: profile.workspace_id,
-      match_count: limit
+      match_count: Math.max(limit * 4, 12)
     })
     .returns<SemanticPolicyChunk[]>();
 
@@ -226,60 +183,69 @@ async function retrieveSemanticPolicyCitations(item: CaseRecord, limit: number):
 
   const chunks = Array.isArray(data) ? (data as SemanticPolicyChunk[]) : [];
 
-  return chunks
-    .filter((chunk) => chunk.similarity > 0.2)
-    .map((chunk) => ({
+  return mapSemanticPolicyChunks(chunks.map((chunk) => ({
+    ...chunk,
+    title: chunk.policy_title,
+    source_url: chunk.policy_source_url
+  })), Math.max(limit * 4, 12));
+}
+
+function asCitations(chunks: PolicySearchResult[], retrievalMode: PolicyCitation["retrieval_mode"]): PolicyCitation[] {
+  return chunks.map((chunk) => ({
       policy_id: chunk.policy_id,
-      policy_title: chunk.policy_title,
-      source_url: chunk.policy_source_url,
+      policy_title: chunk.title,
+      source_url: chunk.source_url,
       chunk_id: chunk.id,
       excerpt: chunk.content.slice(0, 260),
-      score: Math.round(chunk.similarity * 1000) / 1000,
+      score: chunk.score,
       source_kind: citationSourceKind(chunk),
-      retrieval_mode: "semantic_pgvector"
-    } as PolicyCitation));
+      retrieval_mode: retrievalMode,
+      metadata: chunk.metadata
+    }));
 }
 
-async function retrieveKeywordPolicyCitations(item: CaseRecord, limit: number): Promise<PolicyCitation[]> {
+async function retrieveKeywordPolicyChunks(item: CaseRecord, limit: number): Promise<PolicySearchResult[]> {
   const chunks = [...governanceStandardChunks(), ...(await getVisiblePolicyChunks())];
-  const query = keywordsFor(`${item.title} ${item.raw_request} ${item.department ?? ""} ${item.category ?? ""}`);
+  const ranked = rankKeywordPolicyChunks(
+    `${item.title} ${item.raw_request} ${item.department ?? ""} ${item.category ?? ""}`,
+    chunks.map((chunk) => ({
+      id: chunk.id,
+      policy_id: chunk.policy_id,
+      title: policyTitle(chunk.policies),
+      source_url: policySource(chunk.policies),
+      content: chunk.content,
+      metadata: chunk.metadata
+    })),
+    limit
+  );
 
-  if (query.length === 0 || chunks.length === 0) {
-    return [];
-  }
-
-  return chunks
-    .map((chunk): PolicyCitation => {
-      const contentWords = new Set(keywordsFor(`${policyTitle(chunk.policies)} ${chunk.content}`));
-      const score = query.reduce((total, word) => total + (contentWords.has(word) ? 1 : 0), 0);
-      const sourceKind: PolicyCitation["source_kind"] = chunk.id.startsWith("governance-standard:") ? "governance_standard" : "workspace_policy";
-
-      return {
-        policy_id: chunk.policy_id,
-        policy_title: policyTitle(chunk.policies),
-        source_url: policySource(chunk.policies),
-        chunk_id: chunk.id,
-        excerpt: chunk.content.slice(0, 260),
-        score,
-        source_kind: sourceKind,
-        retrieval_mode: "keyword_dev"
-      };
-    })
-    .filter((citation) => citation.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
+  return ranked;
 }
 
-export async function retrievePolicyCitations(item: CaseRecord, limit = 3): Promise<PolicyCitation[]> {
+export async function retrievePolicyEvidence(item: CaseRecord, limit = 3) {
+  let retrieved: PolicySearchResult[] = [];
+  let retrievalMode: PolicyCitation["retrieval_mode"] = "semantic_pgvector";
   try {
-    const semanticCitations = await retrieveSemanticPolicyCitations(item, limit);
-
-    if (semanticCitations.length > 0) {
-      return semanticCitations;
-    }
+    retrieved = await retrieveSemanticPolicyChunks(item, limit);
   } catch (error) {
     console.error("Semantic policy retrieval failed; falling back to keyword retrieval", error);
   }
 
-  return retrieveKeywordPolicyCitations(item, limit);
+  const semanticDecision = resolvePolicyEvidence(retrievalQuery(item), retrieved);
+  if (semanticDecision.results.length === 0) {
+    retrieved = await retrieveKeywordPolicyChunks(item, Math.max(limit * 4, 12));
+    retrievalMode = "keyword_dev";
+  }
+
+  const decision = resolvePolicyEvidence(retrievalQuery(item), retrieved);
+  return {
+    action: decision.action as PolicyEvidenceAction,
+    reason: decision.reason,
+    clarificationField: decision.clarificationField,
+    citations: asCitations(decision.results.slice(0, limit), retrievalMode)
+  };
+}
+
+export async function retrievePolicyCitations(item: CaseRecord, limit = 3): Promise<PolicyCitation[]> {
+  return (await retrievePolicyEvidence(item, limit)).citations;
 }

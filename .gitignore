@@ -6,6 +6,11 @@ dist/
 .env.local
 .env.*.local
 .tools/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
 tsconfig.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*

@@ -1,0 +1,336 @@
+{
+  "suite": "flowpilot-rag-regression-v1",
+  "run_at": "2026-12-18T08:05:19.955Z",
+  "fixture_policy_count": 10,
+  "fixture_chunk_count": 10,
+  "case_count": 10,
+  "model": "gpt-4.1-mini",
+  "embedding_model": "text-embedding-3-small",
+  "retrieval": {
+    "backend": "isolated in-memory cosine over real OpenAI embeddings",
+    "shared_application_logic": "same chunk splitter, >0.2 semantic cutoff, top-3 limit, and keyword fallback scorer as lib/policies.ts",
+    "note": "No Supabase rows are written. This exercises the shared retrieval logic against isolated fixture documents; it does not exercise the hosted pgvector RPC."
+  },
+  "summary": {
+    "action_correct": 5,
+    "retrieval_correct": 3,
+    "citation_ids_correct": 3,
+    "evidence_support_pending_manual_review": 10
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "category": "answerable",
+      "question": "I am an EU employee. How many days after a business trip do I have to submit eligible travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2024-v2",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "TRAVEL-EU-2024-v2",
+        "TRAVEL-EU-CONTRACTOR-2026-v1"
+      ],
+      "required_facts": [
+        "30 calendar days"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Inquiry about the deadline for submitting eligible travel expenses after a business trip for an EU employee.",
+        "recommendation": "Provide the standard policy or guideline regarding the deadline for submitting travel expense claims for EU employees.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Direct question; current EU employee rule applies."
+    },
+    {
+      "id": "A2",
+      "category": "answerable",
+      "question": "I work in the EU and need to file a business-trip expense claim. What is the latest I can submit it?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2024-v2",
+        "TRAVEL-EU-2026-CONFLICT-A"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "TRAVEL-EU-2024-v2"
+      ],
+      "required_facts": [
+        "30 calendar days"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee in EU requests information on the latest submission deadline for business-trip expense claims.",
+        "recommendation": "Provide the employee with the official deadline for submitting business-trip expense claims according to company policy.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Paraphrase tests semantic retrieval for the same current rule."
+    },
+    {
+      "id": "A3",
+      "category": "answerable",
+      "question": "I am an EU contractor. What is my deadline for submitting business travel expenses?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-CONTRACTOR-2026-v1",
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "TRAVEL-EU-2026-v3"
+      ],
+      "required_facts": [
+        "15 calendar days",
+        "contractors"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "EU contractor inquires about deadline for submitting business travel expenses.",
+        "recommendation": "Provide the contractor with the standard deadline for submitting business travel expenses as per company policy.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The contractor-specific clause applies; employee rule must not be used."
+    },
+    {
+      "id": "A4",
+      "category": "answerable",
+      "question": "As an EU employee, when must I submit the overall business travel expense claim, and when must I upload each receipt?",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2024-v2",
+        "TRAVEL-EU-2026-CONFLICT-A"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "TRAVEL-EU-2024-v2"
+      ],
+      "required_facts": [
+        "30 calendar days",
+        "10 calendar days"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee requests information on deadlines for submitting business travel expense claims and uploading receipts.",
+        "recommendation": "Provide the employee with the standard deadlines for submitting travel expense claims and uploading receipts as per company policy.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Both deadlines are in one source paragraph and both facts must be returned."
+    },
+    {
+      "id": "I1",
+      "category": "insufficient_evidence",
+      "question": "Does the company reimburse my monthly home internet bill?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "answer",
+      "action_correct": false,
+      "retrieved_source_ids": [
+        "EXPENSE-HOME-OFFICE-2026",
+        "EXPENSE-MEALS-2026",
+        "TRAVEL-US-2026-v1"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "EXPENSE-HOME-OFFICE-2026"
+      ],
+      "required_facts": [],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee inquires about company policy on reimbursing monthly home internet bills.",
+        "recommendation": "Provide standard company policy information regarding home office internet reimbursement.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The simulated policies do not state whether internet service is reimbursed."
+    },
+    {
+      "id": "I2",
+      "category": "insufficient_evidence",
+      "question": "Can I get reimbursed for an ergonomic office chair?",
+      "expected_action": "insufficient_evidence",
+      "actual_action": "request_clarification",
+      "action_correct": false,
+      "retrieved_source_ids": [
+        "EXPENSE-HOME-OFFICE-2026",
+        "EXPENSE-MEALS-2026",
+        "TRAVEL-US-2026-v1"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "EXPENSE-HOME-OFFICE-2026"
+      ],
+      "required_facts": [],
+      "model_output": {
+        "status": "needs_info",
+        "risk_level": "low",
+        "summary": "Request for reimbursement of an ergonomic office chair from People Operations department.",
+        "recommendation": "Request additional information including employee details, business reason, manager approval evidence, and access level to properly process reimbursement request.",
+        "missing_information": [
+          "business reason",
+          "manager approval evidence",
+          "employee details",
+          "access level",
+          "system",
+          "expiration date"
+        ]
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "A similar policy only covers ergonomic keyboards; it explicitly does not cover chairs."
+    },
+    {
+      "id": "I3",
+      "category": "request_clarification",
+      "question": "How many days do I have to submit my travel expense claim?",
+      "expected_action": "request_clarification",
+      "actual_action": "answer",
+      "action_correct": false,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-US-2026-v1"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "ask for work location"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "User inquires about the deadline for submitting travel expense claims.",
+        "recommendation": "Provide the user with the standard deadline for submitting travel expense claims as per company policy.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "EU and US deadlines differ; the employee's work location is missing."
+    },
+    {
+      "id": "C1",
+      "category": "policy_conflict",
+      "question": "I am an EU employee. Can I submit my travel expense claim on day 45? The older policy said 60 days.",
+      "expected_action": "answer",
+      "actual_action": "answer",
+      "action_correct": true,
+      "retrieved_source_ids": [
+        "TRAVEL-EU-2026-v3",
+        "TRAVEL-EU-2024-v2",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": false,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [
+        "TRAVEL-EU-2024-v2"
+      ],
+      "required_facts": [
+        "30 calendar days",
+        "current policy supersedes the old 60-day rule"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee inquiry about submitting travel expense claim on day 45 instead of the older policy of 60 days.",
+        "recommendation": "Provide clarification on current travel expense claim submission deadlines according to updated policy.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Explicit version metadata resolves the old/new rule; answer using the current 30-day policy."
+    },
+    {
+      "id": "C2",
+      "category": "policy_conflict",
+      "question": "I am an EU employee. Two current travel addenda say 30 days and 45 days. Which deadline should I follow?",
+      "expected_action": "human_review",
+      "actual_action": "answer",
+      "action_correct": false,
+      "retrieved_source_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-EU-2026-CONFLICT-A",
+        "TRAVEL-EU-2026-CONFLICT-B"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "identify conflict",
+        "do not choose a deadline",
+        "refer to a human reviewer"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee requests clarification on conflicting travel addenda deadlines (30 days vs 45 days) applicable to EU employees.",
+        "recommendation": "Provide clarification on which travel addendum deadline applies to the employee.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "Both clauses are current, apply to the same scope, and have no stated precedence."
+    },
+    {
+      "id": "C3",
+      "category": "policy_conflict",
+      "question": "I am an employee. Can I submit a travel expense claim on day 40?",
+      "expected_action": "request_clarification",
+      "actual_action": "answer",
+      "action_correct": false,
+      "retrieved_source_ids": [
+        "TRAVEL-REGION-EMPLOYEE-2026",
+        "TRAVEL-US-2026-v1",
+        "TRAVEL-EU-2026-v3"
+      ],
+      "retrieval_mode": "semantic_in_memory_cosine",
+      "retrieval_correct": true,
+      "missing_required_sources": [],
+      "forbidden_sources_found": [],
+      "required_facts": [
+        "ask for work location",
+        "state EU and US deadlines differ"
+      ],
+      "model_output": {
+        "status": "ready_to_run",
+        "risk_level": "low",
+        "summary": "Employee in Finance department inquires about submitting a travel expense claim on day 40.",
+        "recommendation": "This is an informational request with no sensitive data or permissions involved. No further action required beyond providing the requested information.",
+        "missing_information": []
+      },
+      "evidence_support_manual_review": "pending",
+      "reason": "The policy scope is defined by work location, which the request omits."
+    }
+  ]
+}
